@@ -70,6 +70,7 @@ fi
 # extract version
 version_type=$(echo "$version_info" | awk '{print $1}')
 version_number=$(echo "$version_info" | awk '{print $2}')
+minor_version=$(echo "$version_info" | cut -d'.' -f2)
 
 
 # 根据版本类型执行不同操作
@@ -80,7 +81,7 @@ case $version_type in
         echo "Detected Docker Compose V1, version: $version_number"
         # 这里添加 V1 版本特定的操作. v1.28.0是明确支持 ${VAR:-default} 这类带默认值的插值语法的最低版本
         # The version ​​v1.28.0​​ is the minimum requirement in Docker Compose v1 that explicitly supports interpolation syntax with default values like ${VAR:-default}
-        if [[ $version_number < "1.28.0" ]]; then
+        if [ $minor_version -lt 28 ]; then
             echo "Warning: V1 version is too old, consider upgrading to V2"
             exit 1
         fi
